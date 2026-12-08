@@ -1,6 +1,13 @@
 const intro = document.querySelector('.intro-scroll');
 const heroScreen = intro.querySelector('.first-screen');
 const placesScreen = document.querySelector('.places-screen');
+const placesStage = document.querySelector('.places-stage');
+const placesPhotos = [...document.querySelectorAll('.places-photo')];
+let targetPhotoProgress = 0;
+let currentPhotoProgress = 0;
+let photoStageHeight = 0;
+let photoHeights = [];
+
 const placesNumber = document.querySelector('.places-number');
 const placesCounter = document.querySelector('.places-counter');
 const canvas = intro.querySelector('.cloud-canvas');
@@ -117,6 +124,11 @@ function paint() {
   intro.style.setProperty('--cloud-scale', String(1.9 - currentCloudProgress * .25));
   intro.style.setProperty('--hero-content-opacity', String(1 - clamp(currentScroll / .4)));
   placesScreen.style.setProperty('--map-dash', String(1 - currentMapProgress));
+  placesPhotos.forEach((photo, index) => {
+    const progress = clamp((currentPhotoProgress - index * .16) / .68);
+    const y = (1 - progress) * (photoStageHeight + 40) - progress * (photoHeights[index] + 60);
+    photo.style.transform = `translate3d(0, ${y}px, 0)`;
+  });
   drawFrame();
 }
 
@@ -128,8 +140,11 @@ function animate(time) {
   currentScroll += (targetScroll - currentScroll) * easing;
   currentCloudProgress += (targetCloudProgress - currentCloudProgress) * easing;
   currentMapProgress += (targetMapProgress - currentMapProgress) * easing;
-  const settled = Math.abs(targetFrame - currentFrame) < .0001 && Math.abs(targetScroll - currentScroll) < .0001 && Math.abs(targetCloudProgress - currentCloudProgress) < .0001 && Math.abs(targetMapProgress - currentMapProgress) < .0001;
+  const photoEasing = 1 - Math.exp(-elapsed / 650);
+  currentPhotoProgress += (targetPhotoProgress - currentPhotoProgress) * photoEasing;
+  const settled = Math.abs(targetPhotoProgress - currentPhotoProgress) < .0001 && Math.abs(targetFrame - currentFrame) < .0001 && Math.abs(targetScroll - currentScroll) < .0001 && Math.abs(targetCloudProgress - currentCloudProgress) < .0001 && Math.abs(targetMapProgress - currentMapProgress) < .0001;
   if (settled) {
+    currentPhotoProgress = targetPhotoProgress;
     currentFrame = targetFrame;
     currentScroll = targetScroll;
     currentCloudProgress = targetCloudProgress;
@@ -152,6 +167,9 @@ function updateScroll() {
   const placesBounds = placesScreen.getBoundingClientRect();
   updateCounter(placesBounds);
   if (reducedMotion.matches) return;
+  photoStageHeight = placesStage.offsetHeight;
+  photoHeights = placesPhotos.map(photo => photo.offsetHeight);
+  targetPhotoProgress = clamp((-placesBounds.top - innerHeight * .45) / (innerHeight * 3.2));
   const introBounds = intro.getBoundingClientRect();
   const heroHeight = heroScreen.offsetHeight;
   const cloudDistance = Math.max(1, placesBounds.top - introBounds.top - innerHeight);
@@ -186,12 +204,14 @@ heroScreen.addEventListener('pointermove', event => {
 
 window.addEventListener('scroll', updateScroll, { passive: true });
 window.addEventListener('resize', updateScroll);
+placesPhotos.forEach(photo => photo.addEventListener('load', updateScroll));
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) {
     cancelAnimationFrame(animationFrame);
     animationFrame = null;
     previousTime = null;
     finishCounter();
+    placesPhotos.forEach(photo => photo.style.removeProperty('transform'));
   } else {
     updateScroll();
   }
