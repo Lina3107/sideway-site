@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800">
+  <defs>
+    <radialGradient id="body" cx="45%" cy="35%" r="65%">
+      <stop stop-color="#c4bfad" stop-opacity=".9"/>
+      <stop offset=".38" stop-color="#b5b2a3" stop-opacity=".82"/>
+      <stop offset=".72" stop-color="#a3a69b" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#939d97" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wisp">
+      <stop stop-color="#c3beac" stop-opacity=".64"/>
+      <stop offset=".55" stop-color="#b8b5a5" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#b8b5a5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cloud" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".008 .016" numOctaves="5" seed="24" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="135" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2 0 0 0 -.35" result="density"/>
+      <feComposite in="shape" in2="density" operator="in"/>
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#cloud)">
+    <g fill="url(#body)">
+      <ellipse cx="190" cy="415" rx="225" ry="125"/>
+      <ellipse cx="335" cy="335" rx="190" ry="165"/>
+      <ellipse cx="470" cy="380" rx="240" ry="115"/>
+      <ellipse cx="620" cy="455" rx="215" ry="130"/>
+      <ellipse cx="800" cy="390" rx="180" ry="105"/>
+      <ellipse cx="960" cy="350" rx="205" ry="115"/>
+      <ellipse cx="1145" cy="320" rx="170" ry="80"/>
+      <ellipse cx="1320" cy="290" rx="210" ry="65"/>
+    </g>
+    <g fill="url(#wisp)">
+      <ellipse cx="530" cy="290" rx="240" ry="50" transform="rotate(-10 530 290)"/>
+      <ellipse cx="1030" cy="440" rx="340" ry="65" transform="rotate(-15 1030 440)"/>
+      <ellipse cx="1290" cy="230" rx="260" ry="35" transform="rotate(-12 1290 230)"/>
+      <ellipse cx="460" cy="530" rx="380" ry="65"/>
+    </g>
+  </g>
+</svg>
