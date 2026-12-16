@@ -1,6 +1,7 @@
 const intro = document.querySelector('.intro-scroll');
 const heroScreen = intro.querySelector('.first-screen');
-const header = intro.querySelector('.header');
+const header = document.querySelector('.header');
+const heroLogo = document.querySelector('.hero-logo');
 const heroContent = intro.querySelector('.hero');
 const aboutScreen = document.querySelector('.about-screen');
 const aboutTrack = document.querySelector('.about-scroll');
@@ -117,9 +118,9 @@ function drawFrame() {
 
 // Layout is read only on resize/font load, never after writes in a scroll event.
 function measure() {
-  const height = innerHeight;
   const width = innerWidth;
-  cardsEnabled = width > 700 && !reducedMotion.matches;
+  const height = width <= 700 ? heroScreen.clientHeight : innerHeight;
+  cardsEnabled = false; // The new category layout stays in the normal page flow.
   document.documentElement.classList.toggle('cards-motion', cardsEnabled);
   if (!cardsEnabled) cardSequence.style.removeProperty('height');
   const sequenceTop = cardSequence.getBoundingClientRect().top + scrollY;
@@ -140,13 +141,19 @@ function measure() {
     summaryTop: cardHeading.offsetTop,
     summaryHeight: cardHeading.offsetHeight,
     statsTop: statistics.offsetTop,
-    mapTop: worldMap.offsetTop,
+    mapTop: worldMap.getBoundingClientRect().top + scrollY - trackTop,
     mapHeight: worldMap.offsetHeight,
-    featuresTop: features.offsetTop + featuresList.offsetTop,
-    featuresTravel: Math.max(height * .2, Math.min(height * .72, featuresList.offsetHeight + parseFloat(getComputedStyle(aboutScreen).paddingBottom) - height * .15)),
+    visibleMapHeight: worldMap.querySelector('.world-map-crop').offsetHeight,
+    featuresTop: featuresList.getBoundingClientRect().top + scrollY - trackTop,
+    featuresTravel: height * .65,
     cloudDistance: Math.max(1, trackTop - introTop - height),
     transitionDistance: height
   };
+  const logoWidth = heroLogo.offsetWidth;
+  const dockWidth = width <= 700 ? 100 : Math.min(150, Math.max(110, width * .10));
+  metrics.logoScale = dockWidth / logoWidth;
+  metrics.logoStartTop = height * (width <= 700 && height > 650 ? .24 : .23);
+  metrics.logoDockTop = width <= 700 ? 10 : (header.offsetHeight - heroLogo.offsetHeight * metrics.logoScale) / 2;
   configureCardTimeline();
   measureDirty = false;
   scrollDirty = true;
@@ -159,8 +166,12 @@ function updateScroll() {
   targetScroll = clamp(panelScrolled / m.transitionDistance);
   const contentTop = m.trackTop - Math.max(0, scrollY);
   targetFrame = targetCloudProgress;
+  paintDockedMenu();
   const mapViewportTop = contentTop + m.mapTop;
-  targetRouteProgress = clamp((m.height * .85 - mapViewportTop) / Math.max(m.height * .88, m.mapHeight * .82));
+  // Trace the hidden left-hand coastline before entry so the first visible crest
+  // already has a line when it crosses the bottom of the viewport.
+  const mapTravel = (m.height - mapViewportTop) / (m.height + m.visibleMapHeight);
+  targetRouteProgress = clamp(.60 + mapTravel * .40);
   const featuresViewportTop = contentTop + m.featuresTop;
   targetFeaturesProgress = clamp((m.height * .85 - featuresViewportTop) / m.featuresTravel) * 3;
   targetCardsProgress = cardsEnabled ? clamp((scrollY - m.sequenceTop + m.height * .75) / (m.height * 3.8)) * 3.8 : 3.8;
@@ -171,11 +182,18 @@ function updateScroll() {
   }
   scrollDirty = false;
 }
+function paintDockedMenu() {
+  const progress = clamp(scrollY / Math.max(1, metrics.height * .65));
+  const eased = progress * progress * (3 - 2 * progress);
+  heroLogo.style.setProperty('--logo-scale', String(1 + (metrics.logoScale - 1) * eased));
+  heroLogo.style.setProperty('--logo-y', `${(metrics.logoDockTop - metrics.logoStartTop) * eased}px`);
+  header.style.setProperty('--menu-darkness', String(clamp((eased - .2) / .8)));
+}
 function paint() {
   clouds.style.opacity = String((.26 + currentCloudProgress * .62) * (1 - currentScroll));
   canvas.style.transform = `scale(${1.9 - currentCloudProgress * .25})`;
   const opacity = String(1 - currentScroll * .35);
-  header.style.opacity = opacity;
+  header.style.opacity = "1";
   heroContent.style.opacity = opacity;
 }
 
@@ -190,15 +208,29 @@ function paintRoute() {
   lastRouteProgress = progress;
 }
 
-// A single scroll timeline: line from right to left, then its text, then the next line.
+// A shared line advances left to right, then each marker and label appears.
 function paintFeatures() {
-  const progress = reducedMotion.matches ? 4 : currentFeaturesProgress;
+  const progress = reducedMotion.matches ? 3 : currentFeaturesProgress;
   if (Math.abs(progress - lastFeaturesProgress) < .00005) return;
+  const positions = metrics.width <= 700 ? [.16, .49, .83] : [.11, .39, .83];
+  const knots = [[0, 0], [.4, positions[0]], [.85, positions[0]],
+    [1.45, positions[1]], [1.85, positions[1]],
+    [2.45, positions[2]], [2.85, positions[2]], [3, 1]];
+  let line = 1;
+  for (let i = 1; i < knots.length; i++) {
+    if (progress <= knots[i][0]) {
+      const [from, x] = knots[i - 1];
+      const [to, y] = knots[i];
+      line = x + (y - x) * clamp((progress - from) / (to - from));
+      break;
+    }
+  }
+  featuresList.style.setProperty('--timeline-line', String(line));
   featureSteps.forEach((step, index) => {
-    const phase = progress - index;
-    const line = clamp(phase / .45);
-    const text = clamp((phase - .45) / .55);
-    step.style.setProperty('--line-progress', String(line * line * (3 - 2 * line)));
+    const arrival = [.4, 1.45, 2.45][index];
+    const marker = clamp((progress - arrival) / .16);
+    const text = clamp((progress - arrival - .16) / .24);
+    step.style.setProperty('--marker-progress', String(marker * marker * (3 - 2 * marker)));
     step.style.setProperty('--text-progress', String(text * text * (3 - 2 * text)));
   });
   lastFeaturesProgress = progress;
@@ -281,6 +313,12 @@ function paintCards() {
 }
 
 // One clock for both counters, also driven by the single render loop.
+const laterEntries = [...document.querySelectorAll('.category-sequence .reveal, .audience .reveal, .site-footer .reveal')];
+laterEntries.forEach(element => {
+  element.classList.remove('reveal', 'is-visible');
+  element.classList.add('scroll-entry');
+  element.style.removeProperty('--reveal-delay');
+});
 const revealItems = document.querySelectorAll('.reveal:not(.statistic)');
 const statItems = [...statistics.querySelectorAll('[data-count-target]')];
 let statsStarted = false;
@@ -369,11 +407,17 @@ function scheduleMeasure() {
   startAnimation();
 }
 window.addEventListener('scroll', () => {
-  if (reducedMotion.matches) return;
+  if (reducedMotion.matches) { paintDockedMenu(); return; }
   scrollDirty = true;
   startAnimation();
 }, { passive: true });
-window.addEventListener('resize', scheduleMeasure);
+let measuredWindowWidth = innerWidth;
+window.addEventListener('resize', () => {
+  // Mobile browser chrome and keyboards resize the visual viewport, not the layout.
+  if (innerWidth <= 700 && innerWidth === measuredWindowWidth) return;
+  measuredWindowWidth = innerWidth;
+  scheduleMeasure();
+});
 window.addEventListener('pageshow', syncScrollPosition);
 if (document.fonts) document.fonts.ready.then(scheduleMeasure);
 heroScreen.addEventListener('pointermove', event => {
@@ -423,14 +467,14 @@ document.querySelectorAll('a[href="#about"]').forEach(link => {
     window.scrollTo({ top: metrics.trackTop, behavior: 'smooth' });
   });
 });
-document.querySelectorAll('a[href="#routes"], a[href="#questions"]').forEach(link => {
+document.querySelectorAll('a[href="#routes"], a[href="#early-access"]').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
     if (measureDirty || !metrics) measure();
     const routesLink = link.getAttribute('href') === '#routes';
     const top = routesLink
-      ? metrics.sequenceTop + (cardsEnabled ? metrics.height * 3.05 : 0)
-      : document.querySelector('#questions').getBoundingClientRect().top + scrollY - 32;
+      ? metrics.sequenceTop + (cardsEnabled ? metrics.height * 3.05 : 0) - header.offsetHeight - 24
+      : document.querySelector('#early-access').getBoundingClientRect().top + scrollY - header.offsetHeight - 24;
     window.scrollTo({ top, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   });
 });
@@ -450,3 +494,82 @@ function syncScrollPosition() {
   startAnimation();
 }
 syncScrollPosition();
+
+categoryCards.forEach(card => {
+  card.addEventListener('click', () => {
+    card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
+  });
+});
+
+document.querySelector('.early-access-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const status = event.currentTarget.querySelector('.early-access-status');
+  status.textContent = 'Форма пока работает как макет. Отправку заявок подключим позже.';
+  status.hidden = false;
+});
+
+const audienceRows = [...document.querySelectorAll('.audience-row')];
+const audienceSection = document.querySelector('.audience');
+let audienceActiveIndex = -2;
+let audienceScrollFrame = null;
+function updateAudienceOnScroll() {
+  audienceScrollFrame = null;
+  // Use the section's stable top, not moving row boundaries.
+  const top = audienceSection.getBoundingClientRect().top;
+  const viewportHeight = metrics.height;
+  const step = Math.max(viewportHeight * .22, innerWidth * .07);
+  const travel = viewportHeight * .72 - top;
+  let index = travel < 0 ? -1 : Math.min(audienceRows.length - 1, Math.floor(travel / step));
+  if (innerWidth <= 700) {
+    index = -1;
+    audienceRows.forEach((row, i) => {
+      if (row.getBoundingClientRect().top <= viewportHeight * .68) index = i;
+    });
+  }
+  if (index === audienceActiveIndex) return;
+  audienceActiveIndex = index;
+  audienceRows.forEach((row, i) => {
+    const active = reducedMotion.matches || i === index;
+    row.classList.toggle('is-open', active);
+    row.querySelector('.audience-description').setAttribute('aria-hidden', String(!active));
+  });
+}
+function scheduleAudienceScroll() {
+  if (audienceScrollFrame === null) audienceScrollFrame = requestAnimationFrame(updateAudienceOnScroll);
+}
+window.addEventListener('scroll', scheduleAudienceScroll, { passive: true });
+window.addEventListener('resize', scheduleAudienceScroll);
+window.addEventListener('pageshow', scheduleAudienceScroll);
+if (document.fonts) document.fonts.ready.then(scheduleAudienceScroll);
+scheduleAudienceScroll();
+
+// Later sections reveal directly with scroll distance, rather than a timed fade.
+let laterEntryFrame = null;
+function layoutDocumentTop(element) {
+  let top = 0;
+  for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
+  return top;
+}
+function paintLaterEntries() {
+  laterEntryFrame = null;
+  const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+  const states = laterEntries.map(element => {
+    const cardIndex = categoryCards.indexOf(element);
+    const viewportHeight = metrics.height;
+    const stagger = cardIndex >= 0 && innerWidth > 700 ? cardIndex * viewportHeight * .16 : 0;
+    const start = cardIndex >= 0 ? .85 : .94;
+    const distance = cardIndex >= 0 ? .22 : .25;
+    const top = layoutDocumentTop(element) - scrollY;
+    const progress = reducedMotion.matches || atBottom ? 1 : clamp((viewportHeight * start - top - stagger) / (viewportHeight * distance));
+    return [element, progress * progress * (3 - 2 * progress)];
+  });
+  states.forEach(([element, progress]) => element.style.setProperty('--entry-progress', String(progress)));
+}
+function scheduleLaterEntries() {
+  if (laterEntryFrame === null) laterEntryFrame = requestAnimationFrame(paintLaterEntries);
+}
+window.addEventListener('scroll', scheduleLaterEntries, { passive: true });
+window.addEventListener('resize', scheduleLaterEntries);
+window.addEventListener('pageshow', scheduleLaterEntries);
+if (document.fonts) document.fonts.ready.then(scheduleLaterEntries);
+scheduleLaterEntries();
