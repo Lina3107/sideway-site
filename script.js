@@ -38,10 +38,14 @@ const context = canvas.getContext('2d', { alpha: true, desynchronized: true });
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const clamp = value => Math.min(1, Math.max(0, value));
-const frameCount = 300;
+const frameCount = 60;
+const atlasCellWidth = innerWidth <= 700 ? 320 : 480;
+const atlasCellHeight = atlasCellWidth * 9 / 16;
+const atlasDirectory = innerWidth <= 700 ? 'cloud-atlas-mobile' : 'cloud-atlas';
+const atlasPadding = 4;
+let lastCloudPosition = -1;
 const cache = new Map();
 const loading = new Set();
-const queue = new Set();
 let wantedFrame = 0;
 let drawnFrame = -1;
 let targetFrame = 0;
@@ -58,62 +62,60 @@ let measureDirty = true;
 let scrollDirty = true;
 let metrics = null;
 
-// Decode a few transparent frames ahead; never start hundreds of image loads.
-function pumpFrames() {
-  while (loading.size < 3 && queue.size) {
-    const index = [...queue].sort((a, b) => Math.abs(a - wantedFrame) - Math.abs(b - wantedFrame))[0];
-    queue.delete(index);
-    if (cache.has(index) || loading.has(index)) continue;
-    loading.add(index);
-    const image = new Image();
-    image.decoding = 'async';
-    image.onload = async () => {
-      try { await image.decode(); } catch { /* An already decoded image is usable. */ }
-      loading.delete(index);
-      cache.set(index, image);
-      while (cache.size > 18) cache.delete(cache.keys().next().value);
-      if (index === wantedFrame || drawnFrame < 0) {
-        frameDirty = true;
-        if (!reducedMotion.matches) startAnimation();
-      }
-      pumpFrames();
-    };
-    image.onerror = () => { loading.delete(index); pumpFrames(); };
-    image.src = `./assets/clouds/${String(index + 1).padStart(6, '0')}.png`;
-  }
-}
+// Three predecoded alpha atlases replace hundreds of network requests.
 function requestFrame(index) {
-  index = Math.max(0, Math.min(frameCount - 1, index));
-  if (cache.has(index) || loading.has(index)) return;
-  queue.add(index);
-  if (queue.size > 8) {
-    const farthest = [...queue].sort((a, b) => Math.abs(b - wantedFrame) - Math.abs(a - wantedFrame))[0];
-    queue.delete(farthest);
-  }
+  const sheet = Math.min(2, Math.floor(Math.max(0, index) / 20));
+  if (cache.has(sheet) || loading.has(sheet) || reducedMotion.matches) return;
+  loading.add(sheet);
+  const image = new Image();
+  image.decoding = 'async';
+  image.onload = async () => {
+    try { await image.decode(); } catch { /* The loaded image can still be drawn. */ }
+    loading.delete(sheet);
+    cache.set(sheet, image);
+    frameDirty = true;
+    startAnimation();
+  };
+  image.onerror = () => { loading.delete(sheet); };
+  image.src = `./assets/${atlasDirectory}/${sheet}.webp`;
+}
+function pumpFrames() {
+  for (let sheet = 0; sheet < 3; sheet++) requestFrame(sheet * 20);
+}
+function drawCloudCell(frame, alpha) {
+  const sheet = Math.floor(frame / 20);
+  const atlas = cache.get(sheet);
+  if (!atlas) return false;
+  const cell = frame % 20;
+  const x = (cell % 5) * (atlasCellWidth + atlasPadding * 2) + atlasPadding;
+  const y = Math.floor(cell / 5) * (atlasCellHeight + atlasPadding * 2) + atlasPadding;
+  context.globalAlpha = alpha;
+  context.drawImage(atlas, x, y, atlasCellWidth, atlasCellHeight, 0, 0, canvas.width, canvas.height);
+  return true;
 }
 function drawFrame() {
-  if (!context) return;
-  wantedFrame = Math.round(currentFrame * (frameCount - 1));
-  requestFrame(wantedFrame);
-  let nearest = cache.has(wantedFrame) ? wantedFrame : -1;
-  if (nearest < 0) {
-    for (const index of cache.keys()) {
-      if (nearest < 0 || Math.abs(index - wantedFrame) < Math.abs(nearest - wantedFrame)) nearest = index;
-    }
-  }
-  if (nearest >= 0 && nearest !== drawnFrame) {
-    const image = cache.get(nearest);
-    cache.delete(nearest);
-    cache.set(nearest, image);
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    drawnFrame = nearest;
-    canvas.dataset.frame = String(nearest + 1);
-  }
-  const direction = targetFrame >= currentFrame ? 1 : -1;
-  requestFrame(wantedFrame + direction);
-  requestFrame(wantedFrame + direction * 2);
+  if (!context || reducedMotion.matches || document.hidden || (targetScroll >= 1 && currentScroll > .999)) return;
   pumpFrames();
+  const position = clamp(currentFrame) * (frameCount - 1);
+  wantedFrame = Math.floor(position);
+  const next = Math.min(frameCount - 1, wantedFrame + 1);
+  const fraction = position - wantedFrame;
+  if (Math.abs(position - lastCloudPosition) < .001 && !frameDirty) return;
+  const hasFirst = cache.has(Math.floor(wantedFrame / 20));
+  const hasNext = cache.has(Math.floor(next / 20));
+  if (!hasFirst && !hasNext) return; // Hold the previous image until its sheet arrives.
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  context.globalCompositeOperation = 'source-over';
+  drawCloudCell(hasFirst ? wantedFrame : next, hasFirst && hasNext ? 1 - fraction : 1);
+  if (hasFirst && hasNext && fraction > 0) {
+    context.globalCompositeOperation = 'lighter';
+    drawCloudCell(next, fraction);
+  }
+  context.globalAlpha = 1;
+  context.globalCompositeOperation = 'source-over';
+  drawnFrame = wantedFrame;
+  lastCloudPosition = position;
+  canvas.dataset.frame = String(wantedFrame + 1);
 }
 
 // Layout is read only on resize/font load, never after writes in a scroll event.
@@ -152,7 +154,7 @@ function measure() {
   const logoWidth = heroLogo.offsetWidth;
   const dockWidth = width <= 700 ? 100 : Math.min(150, Math.max(110, width * .10));
   metrics.logoScale = dockWidth / logoWidth;
-  metrics.logoStartTop = height * (width <= 700 && height > 650 ? .24 : .23);
+  metrics.logoStartTop = parseFloat(getComputedStyle(heroLogo).top);
   metrics.logoDockTop = width <= 700 ? 10 : (header.offsetHeight - heroLogo.offsetHeight * metrics.logoScale) / 2;
   configureCardTimeline();
   measureDirty = false;
@@ -545,6 +547,7 @@ scheduleAudienceScroll();
 
 // Later sections reveal directly with scroll distance, rather than a timed fade.
 let laterEntryFrame = null;
+const mobileEntryProgress = new WeakMap();
 function layoutDocumentTop(element) {
   let top = 0;
   for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
@@ -556,12 +559,18 @@ function paintLaterEntries() {
   const states = laterEntries.map(element => {
     const cardIndex = categoryCards.indexOf(element);
     const viewportHeight = metrics.height;
-    const stagger = cardIndex >= 0 && innerWidth > 700 ? cardIndex * viewportHeight * .16 : 0;
+    const column = innerWidth <= 1000 ? cardIndex % 2 : cardIndex;
+    const stagger = cardIndex >= 0 && innerWidth > 700 ? column * viewportHeight * .16 : 0;
     const start = cardIndex >= 0 ? .85 : .94;
     const distance = cardIndex >= 0 ? .22 : .25;
     const top = layoutDocumentTop(element) - scrollY;
     const progress = reducedMotion.matches || atBottom ? 1 : clamp((viewportHeight * start - top - stagger) / (viewportHeight * distance));
-    return [element, progress * progress * (3 - 2 * progress)];
+    let eased = progress * progress * (3 - 2 * progress);
+    if (innerWidth <= 700) {
+      eased = Math.max(mobileEntryProgress.get(element) || 0, eased);
+      mobileEntryProgress.set(element, eased);
+    }
+    return [element, eased];
   });
   states.forEach(([element, progress]) => element.style.setProperty('--entry-progress', String(progress)));
 }
