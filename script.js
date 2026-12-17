@@ -152,10 +152,27 @@ function measure() {
     transitionDistance: height
   };
   const logoWidth = heroLogo.offsetWidth;
+  const coordinatesImage = worldMap.querySelector('.map-coordinates image');
+  const coordinatesSource = width <= 700
+    ? './assets/map-coordinates-mobile.svg?v=96'
+    : './pics/Group 160.svg?v=lines57';
+  if (coordinatesImage.getAttribute('href') !== coordinatesSource) {
+    coordinatesImage.setAttribute('href', coordinatesSource);
+  }
   const dockWidth = width <= 700 ? 100 : Math.min(150, Math.max(110, width * .10));
   metrics.logoScale = dockWidth / logoWidth;
   metrics.logoStartTop = parseFloat(getComputedStyle(heroLogo).top);
-  metrics.logoDockTop = width <= 700 ? 10 : (header.offsetHeight - heroLogo.offsetHeight * metrics.logoScale) / 2;
+  const dockHeight = heroLogo.offsetHeight * metrics.logoScale;
+  if (width <= 700) {
+    const menuLink = header.querySelector('.navigation-link');
+    const linkLineHeight = parseFloat(getComputedStyle(menuLink).lineHeight);
+    const menuTextTop = menuLink.getBoundingClientRect().top - header.getBoundingClientRect().top
+      + (menuLink.offsetHeight - linkLineHeight) / 2;
+    // Equal space above the logo and between its bottom edge and the menu text.
+    metrics.logoDockTop = Math.max(0, (menuTextTop - dockHeight) / 2);
+  } else {
+    metrics.logoDockTop = (header.offsetHeight - dockHeight) / 2;
+  }
   configureCardTimeline();
   measureDirty = false;
   scrollDirty = true;
@@ -173,7 +190,9 @@ function updateScroll() {
   // Trace the hidden left-hand coastline before entry so the first visible crest
   // already has a line when it crosses the bottom of the viewport.
   const mapTravel = (m.height - mapViewportTop) / (m.height + m.visibleMapHeight);
-  targetRouteProgress = clamp(.60 + mapTravel * .40);
+  targetRouteProgress = m.width <= 700
+    ? clamp((m.height - mapViewportTop) / (m.height + m.visibleMapHeight))
+    : clamp(.60 + mapTravel * .40);
   const featuresViewportTop = contentTop + m.featuresTop;
   targetFeaturesProgress = clamp((m.height * .85 - featuresViewportTop) / m.featuresTravel) * 3;
   targetCardsProgress = cardsEnabled ? clamp((scrollY - m.sequenceTop + m.height * .75) / (m.height * 3.8)) * 3.8 : 3.8;
@@ -368,7 +387,7 @@ function animate(time) {
   currentFrame += (targetFrame - currentFrame) * easing;
   currentScroll += (targetScroll - currentScroll) * easing;
   currentCloudProgress += (targetCloudProgress - currentCloudProgress) * easing;
-  currentRouteProgress += (targetRouteProgress - currentRouteProgress) * (1 - Math.exp(-elapsed / 180));
+  currentRouteProgress += (targetRouteProgress - currentRouteProgress) * (1 - Math.exp(-elapsed / (metrics.width <= 700 ? 450 : 180)));
   currentFeaturesProgress += (targetFeaturesProgress - currentFeaturesProgress) * (1 - Math.exp(-elapsed / 320));
   // The smooth curve depends only on scroll, so pointer movement cannot restart it.
   currentCardsProgress = targetCardsProgress;
