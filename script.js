@@ -23,6 +23,8 @@ let lastCardsProgress = -1;
 const features = document.querySelector('.features');
 const featuresList = document.querySelector('.features-list');
 const featureSteps = [...featuresList.children];
+const terrainTimeline = document.querySelector('.terrain-timeline-wrap');
+const terrainPath = terrainTimeline.querySelector('.terrain-line path');
 let targetFeaturesProgress = 0;
 let currentFeaturesProgress = 0;
 let lastFeaturesProgress = -1;
@@ -118,6 +120,38 @@ function drawFrame() {
   canvas.dataset.frame = String(wantedFrame + 1);
 }
 
+function measureTerrainLabels() {
+  const width = featuresList.clientWidth;
+  const height = featuresList.clientHeight;
+  const length = terrainPath.getTotalLength();
+  const samples = Array.from({ length: 401 }, (_, index) => {
+    const point = terrainPath.getPointAtLength(length * index / 400);
+    return { x: point.x * width / 1000, y: point.y * height / 180 };
+  });
+  const gap = innerWidth <= 700 ? 18 : 20;
+  const layouts = featureSteps.map((step, index) => {
+    const label = step.querySelector('.feature-content');
+    const labelWidth = label.offsetWidth;
+    const labelHeight = label.offsetHeight;
+    const markerX = step.offsetLeft;
+    const markerY = step.offsetTop;
+    const radius = parseFloat(getComputedStyle(step, '::after').width) / 2;
+    const below = index !== 1;
+    const desiredLeft = index === 0 ? markerX - labelWidth / 2 - 12 : index === 1 ? markerX + 4 : markerX - labelWidth - 4;
+    const left = Math.max(16, Math.min(width - labelWidth - 16, desiredLeft));
+    const underneath = samples.filter(point => point.x >= left - 2 && point.x <= left + labelWidth + 2);
+    const edge = below
+      ? Math.max(markerY + radius, ...underneath.map(point => point.y))
+      : Math.min(markerY - radius, ...underneath.map(point => point.y));
+    const top = below ? edge + gap : edge - gap - labelHeight;
+    return { label, x: left - markerX, y: top - markerY };
+  });
+  layouts.forEach(({ label, x, y }) => {
+    label.style.setProperty('--terrain-label-x', `${x.toFixed(2)}px`);
+    label.style.setProperty('--terrain-label-y', `${y.toFixed(2)}px`);
+  });
+}
+
 // Layout is read only on resize/font load, never after writes in a scroll event.
 function measure() {
   const width = innerWidth;
@@ -147,7 +181,7 @@ function measure() {
     mapHeight: worldMap.offsetHeight,
     visibleMapHeight: worldMap.querySelector('.world-map-crop').offsetHeight,
     featuresTop: featuresList.getBoundingClientRect().top + scrollY - trackTop,
-    featuresTravel: height * .65,
+    featuresTravel: height * .52,
     cloudDistance: Math.max(1, trackTop - introTop - height),
     transitionDistance: height
   };
@@ -163,16 +197,8 @@ function measure() {
   metrics.logoScale = dockWidth / logoWidth;
   metrics.logoStartTop = parseFloat(getComputedStyle(heroLogo).top);
   const dockHeight = heroLogo.offsetHeight * metrics.logoScale;
-  if (width <= 700) {
-    const menuLink = header.querySelector('.navigation-link');
-    const linkLineHeight = parseFloat(getComputedStyle(menuLink).lineHeight);
-    const menuTextTop = menuLink.getBoundingClientRect().top - header.getBoundingClientRect().top
-      + (menuLink.offsetHeight - linkLineHeight) / 2;
-    // Equal space above the logo and between its bottom edge and the menu text.
-    metrics.logoDockTop = Math.max(0, (menuTextTop - dockHeight) / 2);
-  } else {
-    metrics.logoDockTop = (header.offsetHeight - dockHeight) / 2;
-  }
+  metrics.logoDockTop = (header.offsetHeight - dockHeight) / 2;
+  measureTerrainLabels();
   configureCardTimeline();
   measureDirty = false;
   scrollDirty = true;
@@ -209,6 +235,7 @@ function paintDockedMenu() {
   heroLogo.style.setProperty('--logo-scale', String(1 + (metrics.logoScale - 1) * eased));
   heroLogo.style.setProperty('--logo-y', `${(metrics.logoDockTop - metrics.logoStartTop) * eased}px`);
   header.style.setProperty('--menu-darkness', String(clamp((eased - .2) / .8)));
+  heroContent.style.setProperty('--hero-details-opacity', String(reducedMotion.matches ? 1 : 1 - eased));
 }
 function paint() {
   clouds.style.opacity = String((.26 + currentCloudProgress * .62) * (1 - currentScroll));
@@ -233,7 +260,7 @@ function paintRoute() {
 function paintFeatures() {
   const progress = reducedMotion.matches ? 3 : currentFeaturesProgress;
   if (Math.abs(progress - lastFeaturesProgress) < .00005) return;
-  const positions = metrics.width <= 700 ? [.16, .49, .83] : [.11, .39, .83];
+  const positions = [.141, .491, .825];
   const knots = [[0, 0], [.4, positions[0]], [.85, positions[0]],
     [1.45, positions[1]], [1.85, positions[1]],
     [2.45, positions[2]], [2.85, positions[2]], [3, 1]];
@@ -247,6 +274,7 @@ function paintFeatures() {
     }
   }
   featuresList.style.setProperty('--timeline-line', String(line));
+  terrainTimeline.style.setProperty('--timeline-line', String(line));
   featureSteps.forEach((step, index) => {
     const arrival = [.4, 1.45, 2.45][index];
     const marker = clamp((progress - arrival) / .16);
@@ -388,7 +416,7 @@ function animate(time) {
   currentScroll += (targetScroll - currentScroll) * easing;
   currentCloudProgress += (targetCloudProgress - currentCloudProgress) * easing;
   currentRouteProgress += (targetRouteProgress - currentRouteProgress) * (1 - Math.exp(-elapsed / (metrics.width <= 700 ? 450 : 180)));
-  currentFeaturesProgress += (targetFeaturesProgress - currentFeaturesProgress) * (1 - Math.exp(-elapsed / 320));
+  currentFeaturesProgress += (targetFeaturesProgress - currentFeaturesProgress) * (1 - Math.exp(-elapsed / 240));
   // The smooth curve depends only on scroll, so pointer movement cannot restart it.
   currentCardsProgress = targetCardsProgress;
   paintCards();
@@ -518,15 +546,9 @@ syncScrollPosition();
 
 categoryCards.forEach(card => {
   card.addEventListener('click', () => {
+    if (document.documentElement.classList.contains('mobile-cards-active')) return;
     card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
   });
-});
-
-document.querySelector('.early-access-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const status = event.currentTarget.querySelector('.early-access-status');
-  status.textContent = 'Форма пока работает как макет. Отправку заявок подключим позже.';
-  status.hidden = false;
 });
 
 const audienceRows = [...document.querySelectorAll('.audience-row')];
@@ -577,6 +599,9 @@ function paintLaterEntries() {
   const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
   const states = laterEntries.map(element => {
     const cardIndex = categoryCards.indexOf(element);
+    if (cardIndex >= 0 && document.documentElement.classList.contains('mobile-cards-active')) {
+      return [element, 1, 0];
+    }
     const viewportHeight = metrics.height;
     const column = innerWidth <= 1000 ? cardIndex % 2 : cardIndex;
     const stagger = cardIndex >= 0 && innerWidth > 700 ? column * viewportHeight * .16 : 0;
@@ -589,9 +614,19 @@ function paintLaterEntries() {
       eased = Math.max(mobileEntryProgress.get(element) || 0, eased);
       mobileEntryProgress.set(element, eased);
     }
-    return [element, eased];
+    let parallax = null;
+    if (cardIndex >= 0) {
+      // Layout positions exclude transforms, so movement cannot feed back into itself.
+      const depth = Math.max(-1, Math.min(1, (viewportHeight * .5 - top - element.offsetHeight * .5) / viewportHeight));
+      const amplitude = innerWidth <= 700 ? 8 : innerWidth <= 1000 ? 14 : 26;
+      parallax = reducedMotion.matches ? 0 : depth * amplitude * [.7, -1, .6][cardIndex] * eased;
+    }
+    return [element, eased, parallax];
   });
-  states.forEach(([element, progress]) => element.style.setProperty('--entry-progress', String(progress)));
+  states.forEach(([element, progress, parallax]) => {
+    element.style.setProperty('--entry-progress', String(progress));
+    if (parallax !== null) element.style.setProperty('--card-parallax-y', `${parallax.toFixed(2)}px`);
+  });
 }
 function scheduleLaterEntries() {
   if (laterEntryFrame === null) laterEntryFrame = requestAnimationFrame(paintLaterEntries);

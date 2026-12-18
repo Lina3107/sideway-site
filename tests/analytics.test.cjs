@@ -123,9 +123,9 @@ test('local previews never pollute live statistics', () => {
 });
 test('all form fields and the entire form are excluded from replay/form analytics', () => {
   const html = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
-  assert.match(html, /<form class="early-access-form ym-hide-content ym-disable-submit ym-disable-clickmap">/);
+  assert.match(html, /<form class="early-access-form ym-hide-content ym-disable-submit ym-disable-clickmap"[^>]*>/);
   const fields = html.match(/<input\b[^>]*>/g);
-  assert.equal(fields.length, 2);
+  assert.equal(fields.length, 4);
   fields.forEach(field => assert.match(field, /class="ym-disable-keys"/));
   assert.doesNotMatch(html, /mc\.yandex\.ru\/watch\//);
   assert.equal((html.match(/<script[^>]+src="\.\/analytics\.js/g) || []).length, 1);
@@ -180,4 +180,10 @@ test('first non-empty input counts once with no name or email data, never before
   assert.deepEqual(goals, [[id, 'reachGoal', 'form_start']]);
   assert.doesNotMatch(JSON.stringify(p.calls()), /Private Name|private@example.test/);
   assert.equal(p.form.handlers.submit, undefined);
+});
+test('backend success is counted only with analytics consent and carries no payload', () => {
+ const p=page();p.listeners['sideway:form-submitted']();assert.equal(p.window.ym,undefined);
+ p.accept.click();p.listeners['sideway:form-submitted']();
+ assert.deepEqual(p.calls().filter(a=>a[1]==='reachGoal'),[[id,'reachGoal','form_submit_success']]);
+ p.decline.click();const count=p.calls().length;p.listeners['sideway:form-submitted']();assert.equal(p.calls().length,count);
 });

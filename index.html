@@ -6,15 +6,20 @@
     <meta name="description" content="Sideway — цифровой сервис для самостоятельного исследования городов через локальные и неочевидные места." />
     <meta name="theme-color" content="#0C0B0B" />
     <title>Sideway — город за&nbsp;пределами привычных маршрутов</title>
-    <link rel="stylesheet" href="./styles.css?v=mobile-map-97" />
-    <link rel="stylesheet" href="./mobile.css?v=mobile-map-97" />
-    <link rel="stylesheet" href="./analytics.css?v=99" />
-    <script src="./analytics.js?v=100" defer></script>
-    <script src="./script.js?v=mobile-map-97" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=terrain-composition-120" />
+    <link rel="stylesheet" href="./mobile.css?v=mobile-cards-122" />
+    <link rel="stylesheet" href="./analytics.css?v=106" />
+    <script src="./analytics.js?v=116" defer></script>
+    <script src="./form.js?v=104" defer></script>
+    <script src="./menu.js?v=112" defer></script>
+    <script src="./mobile-cards.js?v=122" defer></script>
+    <script src="./script.js?v=mobile-cards-122" defer></script>
   </head>
   <body>
         <header class="header">
-          <nav class="navigation" aria-label="Главная навигация">
+          <img class="menu-brand" src="./pics/Group%20157.svg" width="404" height="132" alt="" aria-hidden="true" />
+          <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-navigation"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+          <nav id="main-navigation" class="navigation" aria-label="Главная навигация">
             <div class="navigation-left">
               <a class="navigation-link" href="#about">О&nbsp;проекте</a>
               <a class="navigation-link" href="#routes">Маршруты</a>
@@ -76,7 +81,10 @@
         </div>
         <div class="features-overview">
         <p class="features-intro reveal"><span class="features-label" id="features-title">Возможности сервиса</span>У&nbsp;каждого города есть другая сторона. Заглядывай туда, куда не&nbsp;ведут обычные путеводители. Открывай новые места, находи вдохновение и&nbsp;собирай собственную карту впечатлений.</p>
-        <ol class="features-list">
+        <div class="terrain-timeline-wrap">
+          <svg class="terrain-line" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 17L64 2L82 14L94 10L110 23L122 23L141 31L168 38L174 48L188 54L196 71L205 79L222 79L237 86L252 83L263 86L280 85L293 78L299 69L300 42L317 33L317 25L332 28L346 22L358 22L369 16L388 27L406 28L418 36L425 36L438 49L452 60L468 72L479 73L491 88L506 95L520 93L524 111L535 119L550 123L563 132L574 119L593 116L597 127L597 136L603 135L609 132L620 141L628 143L643 134L654 130L665 109L672 103L679 101L683 94L691 95L705 93L729 87L744 91L754 88L766 92L780 88L794 104L810 109L816 120L825 128L840 130L850 127L870 124L888 128L900 130L916 114L925 90L936 79L949 68L966 65L979 58L987 55L993 57L1000 56" stroke="#25201F" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="butt" stroke-linejoin="round" />
+</svg>
+        <ol class="features-list terrain-timeline">
           <li class="feature-row">
             <div class="feature-content">
             <h2 class="feature-title">Находи</h2>
@@ -94,21 +102,28 @@
           </li>
         </ol>
         </div>
+        </div>
         <div class="category-sequence" id="routes">
           <div class="category-stage">
+        <div class="mobile-card-track">
+          <div class="mobile-card-pin">
+            <div class="mobile-card-window">
         <div class="category-cards" aria-label="Категории мест">
           <button class="category-card reveal" style="--reveal-delay: 0ms" type="button" aria-pressed="false" aria-label="Кафе и гастрономия. Семейные рестораны, маленькие кофейни, местные пекарни и гастрономические открытия.">
-            <img class="category-front" src="./pics/new.svg?v=lines57" width="437" height="571" alt="" decoding="async" />
+            <img class="category-front" src="./pics/Frame%202087327741.svg?v=034bd5a10136" width="437" height="571" alt="" decoding="async" />
             <img class="category-photo" loading="lazy" src="./assets/photos/category-cafe.svg?v=83" width="437" height="571" alt="" decoding="async" />
           </button>
           <button class="category-card reveal" style="--reveal-delay: 300ms" type="button" aria-pressed="false" aria-label="Винтаж и маркеты. Блошиные рынки, винтажные магазины и независимые бренды со своим характером.">
-            <img class="category-front" src="./assets/category-vintage.svg?v=lines57" width="437" height="571" alt="" decoding="async" />
+            <img class="category-front" src="./assets/category-vintage.svg?v=9803254f8ba1" width="437" height="571" alt="" decoding="async" />
             <img class="category-photo" loading="lazy" src="./assets/photos/category-vintage.svg?v=83" width="437" height="571" alt="" decoding="async" />
           </button>
           <button class="category-card reveal" style="--reveal-delay: 600ms" type="button" aria-pressed="false" aria-label="Искусство и культура. Независимые галереи, творческие пространства, книжные магазины и необычная архитектура.">
-            <img class="category-front" src="./pics/new3.svg?v=lines57" width="437" height="571" alt="" decoding="async" />
+            <img class="category-front" src="./pics/Frame%202087327743.svg?v=0ff21493c54f" width="437" height="571" alt="" decoding="async" />
             <img class="category-photo" loading="lazy" src="./assets/photos/category-art.svg?v=83" width="437" height="571" alt="" decoding="async" />
           </button>
+        </div>
+            </div>
+          </div>
         </div>
         <p class="features-summary reveal"><span class="features-label">Для&nbsp;кого</span>Открывай неочевидные места, исследуй города через собственные интересы и&nbsp;вдохновляйся тематическими подборками. Всё, что нужно для&nbsp;самостоятельного путешествия, — в&nbsp;одном пространстве.</p>
           </div>
@@ -140,9 +155,11 @@
           </article>
           <section id="early-access" class="early-access" aria-labelledby="early-access-title">
             <h2 class="reveal" id="early-access-title">Получите ранний доступ к&nbsp;платформе, <br class="desktop-break" /> открывающей города с&nbsp;другой стороны</h2>
-            <form class="early-access-form ym-hide-content ym-disable-submit ym-disable-clickmap">
+            <form class="early-access-form ym-hide-content ym-disable-submit ym-disable-clickmap" action="https://formsubmit.co/linalina2007@inbox.ru" method="POST">
               <label class="reveal"><span class="visually-hidden">Ваше имя</span><input class="ym-disable-keys" name="name" autocomplete="given-name" placeholder="Ваше имя" required /></label>
               <label class="reveal" style="--reveal-delay: 150ms"><span class="visually-hidden">Электронная почта</span><input class="ym-disable-keys" name="email" type="email" autocomplete="email" placeholder="Электронная почта" required /></label>
+              <div class="early-access-honeypot" aria-hidden="true"><label>Оставьте поле пустым<input class="ym-disable-keys" type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+              <label class="early-access-consent reveal"><input class="ym-disable-keys" type="checkbox" name="data_consent" required /><span>Даю согласие на обработку персональных данных в соответствии с <a href="./privacy.html" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>.</span></label>
               <button class="oval early-access-submit reveal" style="--reveal-delay: 250ms" type="submit">Отправить</button>
               <p class="early-access-status" role="status" hidden></p>
             </form>
@@ -153,7 +170,8 @@
     </main>
     <footer id="contacts" class="site-footer" aria-label="Подвал сайта">
       <div class="footer-contact reveal"><h2>Контакты</h2><ul><li><a href="tel:+70007072777">+7 (000) 707-27-77</a></li><li><a href="mailto:explore@sideway.travel">explore@sideway.travel</a></li></ul></div>
-      <div class="footer-social reveal" style="--reveal-delay: 180ms"><h2>Социальные сети</h2><ul><li><a href="https://dzen.ru/id/6ad7c4096e1db25dfd365035" target="_blank" rel="noopener noreferrer">Дзен</a></li><li><a href="https://t.me/+RIIsqSO5RBA2NTky" target="_blank" rel="noopener noreferrer">Telegram</a></li><li>TikTok</li></ul></div>
+      <div class="footer-social reveal" style="--reveal-delay: 180ms"><h2>Социальные сети</h2><ul><li><a href="https://dzen.ru/id/6ad7c4096e1db25dfd365035" target="_blank" rel="noopener noreferrer">Дзен</a></li><li><a href="https://t.me/+RIIsqSO5RBA2NTky" target="_blank" rel="noopener noreferrer">Telegram</a></li></ul></div>
+    <button class="analytics-settings ym-disable-clickmap" type="button" aria-controls="analytics-consent" hidden>Настройки cookies</button>
       <p class="footer-copyright reveal">©SIDEWAY, 2026</p>
       <img class="footer-planet reveal" style="--reveal-delay: 150ms" src="./pics/Group%20163.svg" alt="" aria-hidden="true" />
     </footer>
@@ -161,12 +179,10 @@
     <section id="analytics-consent" class="analytics-consent ym-hide-content ym-disable-clickmap" aria-labelledby="analytics-consent-title" hidden>
       <h2 id="analytics-consent-title">Cookies и аналитика</h2>
       <p>Мы используем Яндекс.Метрику, чтобы анализировать посещаемость сайта и делать Sideway удобнее. Подробнее в <a href="./privacy.html" target="_blank" rel="noopener noreferrer" class="ym-disable-tracklink">политике конфиденциальности</a>.</p>
-      <p class="analytics-consent-status" aria-live="polite"></p>
       <div class="analytics-consent-actions">
         <button type="button" data-analytics-decline>Отклонить</button>
         <button type="button" data-analytics-accept>Принять</button>
       </div>
     </section>
-    <button class="analytics-settings ym-disable-clickmap" type="button" aria-controls="analytics-consent" hidden>Настройки cookies</button>
   </body>
 </html>
