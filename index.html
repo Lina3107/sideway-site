@@ -8,6 +8,8 @@
     <title>Sideway — город за&nbsp;пределами привычных маршрутов</title>
     <link rel="stylesheet" href="./styles.css?v=mobile-map-97" />
     <link rel="stylesheet" href="./mobile.css?v=mobile-map-97" />
+    <link rel="stylesheet" href="./analytics.css?v=98" />
+    <script src="./analytics.js?v=98" defer></script>
     <script src="./script.js?v=mobile-map-97" defer></script>
   </head>
   <body>
@@ -138,9 +140,9 @@
           </article>
           <section id="early-access" class="early-access" aria-labelledby="early-access-title">
             <h2 class="reveal" id="early-access-title">Получите ранний доступ к&nbsp;платформе, <br class="desktop-break" /> открывающей города с&nbsp;другой стороны</h2>
-            <form class="early-access-form">
-              <label class="reveal"><span class="visually-hidden">Ваше имя</span><input name="name" autocomplete="given-name" placeholder="Ваше имя" required /></label>
-              <label class="reveal" style="--reveal-delay: 150ms"><span class="visually-hidden">Электронная почта</span><input name="email" type="email" autocomplete="email" placeholder="Электронная почта" required /></label>
+            <form class="early-access-form ym-hide-content ym-disable-submit ym-disable-clickmap">
+              <label class="reveal"><span class="visually-hidden">Ваше имя</span><input class="ym-disable-keys" name="name" autocomplete="given-name" placeholder="Ваше имя" required /></label>
+              <label class="reveal" style="--reveal-delay: 150ms"><span class="visually-hidden">Электронная почта</span><input class="ym-disable-keys" name="email" type="email" autocomplete="email" placeholder="Электронная почта" required /></label>
               <button class="oval early-access-submit reveal" style="--reveal-delay: 250ms" type="submit">Отправить</button>
               <p class="early-access-status" role="status" hidden></p>
             </form>
@@ -156,5 +158,15 @@
       <img class="footer-planet reveal" style="--reveal-delay: 150ms" src="./pics/Group%20163.svg" alt="" aria-hidden="true" />
     </footer>
     </div>
+    <section class="analytics-consent ym-hide-content ym-disable-clickmap" aria-labelledby="analytics-consent-title" hidden>
+      <h2 id="analytics-consent-title">Аналитика сайта</h2>
+      <p>С&nbsp;вашего согласия Яндекс.Метрика использует аналитические cookies, чтобы оценивать посещаемость, источники переходов и&nbsp;действия на&nbsp;сайте, включая запись взаимодействий Вебвизором. Имя и&nbsp;почта из&nbsp;формы в&nbsp;аналитику не&nbsp;передаются. Без согласия счётчик не&nbsp;загружается. <a href="https://yandex.ru/support/metrica/ru/general/cookie-usage" target="_blank" rel="noopener noreferrer" class="ym-disable-tracklink">Подробнее о&nbsp;cookies Метрики</a>. Выбор можно изменить в&nbsp;«Настройках cookies».</p>
+      <p class="analytics-consent-status" aria-live="polite"></p>
+      <div class="analytics-consent-actions">
+        <button type="button" data-analytics-decline>Без аналитики</button>
+        <button type="button" data-analytics-accept>Разрешить аналитику</button>
+      </div>
+    </section>
+    <button class="analytics-settings ym-disable-clickmap" type="button" aria-controls="analytics-consent-title" hidden>Настройки cookies</button>
   </body>
 </html>
