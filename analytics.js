@@ -12,6 +12,9 @@
   const banner = document.querySelector('.analytics-consent');
   const settings = document.querySelector('.analytics-settings');
   const status = document.querySelector('.analytics-consent-status');
+  const form = document.querySelector('.early-access-form');
+  const sentOnce = new Set();
+  const enabledGoals = new Set(['walk_click', 'form_view', 'form_start', 'telegram_click', 'dzen_click']);
   let choice = null;
   let initialized = false;
   let returnFocus = null;
@@ -105,6 +108,7 @@
       : choice === 'declined' ? 'Сейчас аналитика отключена. Вы можете изменить выбор.' : '';
     if (banner) banner.hidden = choice !== null;
     if (settings) settings.hidden = choice === null;
+    if (choice === 'accepted') checkFormView();
   }
 
   function saveChoice(value) {
@@ -112,6 +116,54 @@
     catch { /* Consent remains valid in memory for this page only. */ }
     applyChoice(value);
     if (returnFocus) { returnFocus.focus({ preventScroll: true }); returnFocus = null; }
+  }
+
+  function sendGoal(goal, once = false) {
+    if (choice !== 'accepted' || !initialized || !publicPage || window[disabledKey]
+        || typeof window.ym !== 'function' || !enabledGoals.has(goal)
+        || (once && sentOnce.has(goal))) return false;
+    // Send only a fixed event ID. Never pass input values or DOM text as parameters.
+    window.ym(counterId, 'reachGoal', goal);
+    if (once) sentOnce.add(goal);
+    return true;
+  }
+
+  function checkFormView() {
+    if (!form || choice !== 'accepted' || sentOnce.has('form_view')) return;
+    const rect = form.getBoundingClientRect();
+    const header = document.querySelector('.header');
+    const visibleTop = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    const visibleHeight = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, visibleTop));
+    if (rect.height > 0 && visibleHeight / rect.height >= .5) sendGoal('form_view', true);
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    if (link.getAttribute('href') === '#early-access') {
+      sendGoal('walk_click');
+      return;
+    }
+    // Match the exact social links on this landing, not unrelated links in the policy.
+    const href = link.getAttribute('href');
+    if (href === 'https://t.me/+RIIsqSO5RBA2NTky') sendGoal('telegram_click');
+    if (href === 'https://dzen.ru/id/6ad7c4096e1db25dfd365035') sendGoal('dzen_click');
+  });
+  if (form) {
+    form.addEventListener('input', event => {
+      if (choice !== 'accepted' || sentOnce.has('form_start')) return;
+      const field = event.target;
+      if (field.matches('input[name="name"], input[name="email"]') && field.value.trim().length > 0) {
+        sendGoal('form_start', true);
+      }
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new window.IntersectionObserver(checkFormView, { threshold: [0, .5, 1] });
+      observer.observe(form);
+    }
+    // Also account for the fixed header when the form crosses it.
+    window.addEventListener('scroll', checkFormView, { passive: true });
+    window.addEventListener('resize', checkFormView);
   }
 
   if (banner) {
@@ -138,5 +190,6 @@
   });
   applyChoice(readChoice());
   // No noscript tracking pixel: it would send a visit without consent.
-  // Goals will be added only after the owner provides the exact actions/IDs.
+  // form_submit_success must only be wired to a real server-confirmed submission.
+  // The current form is a mock; no goal is emitted on submit/click.
 })();

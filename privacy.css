@@ -1,0 +1,18 @@
+@font-face {
+  font-family: "Sexsmith";
+  src: url("./Sexsmith-3.woff") format("woff");
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #0C0B0B; color: #FCE202; font: 16px/1.5 Arial, Helvetica, sans-serif; }
+.privacy-page { width: min(100%, 824px); margin: 0 auto; padding: 48px 32px 96px; }
+.privacy-page a { color: inherit; text-underline-offset: 3px; }
+.privacy-back { display: inline-block; margin-bottom: 24px; }
+.privacy-page h1 { margin: 0 0 24px; font-size: clamp(26px, 5vw, 36px); font-weight: 400; line-height: 1.15; }
+.privacy-page h2 { margin: 32px 0 16px; font: 26px/1.2 "Sexsmith", Georgia, serif; }
+.privacy-page p { margin: 0 0 16px; }
+.privacy-page code { overflow-wrap: anywhere; }
+.privacy-draft, .privacy-placeholder { padding: 16px; border: 2px solid currentColor; }
+.privacy-page a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 700px) { .privacy-page { padding: 24px 16px 96px; } }
