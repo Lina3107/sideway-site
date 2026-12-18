@@ -1,0 +1,62 @@
+[
+  {
+    "name": "category-cafe-front",
+    "source": "pics/Frame 2087327741.svg",
+    "file": "assets/site-media/category-cafe-front-034bd5a10136.svg",
+    "sha256": "034bd5a1013626de3e4a5a00beb14e846cbcbe95ff0ca2da687de0a8f9d0408f"
+  },
+  {
+    "name": "category-cafe-photo",
+    "source": "assets/photos/category-cafe.svg",
+    "file": "assets/site-media/category-cafe-photo-0b48a832b8a7.svg",
+    "sha256": "0b48a832b8a7a88e642cf094571583dc71b5335888927f74f80ffd0df003aecc"
+  },
+  {
+    "name": "category-vintage-front",
+    "source": "assets/category-vintage.svg",
+    "file": "assets/site-media/category-vintage-front-9803254f8ba1.svg",
+    "sha256": "9803254f8ba14e3f7bdd0b0145dbe246dae21ca9939c5b61001cc9dd9976cc32"
+  },
+  {
+    "name": "category-vintage-photo",
+    "source": "assets/photos/category-vintage.svg",
+    "file": "assets/site-media/category-vintage-photo-9953e965eed1.svg",
+    "sha256": "9953e965eed1558a3d64ed12eae5ba6995551b4ff0d7116fc20a742d93663a3a"
+  },
+  {
+    "name": "category-art-front",
+    "source": "pics/Frame 2087327743.svg",
+    "file": "assets/site-media/category-art-front-0ff21493c54f.svg",
+    "sha256": "0ff21493c54fdbd2648372ca2977f41263e379345f52a198032d298daa49e728"
+  },
+  {
+    "name": "category-art-photo",
+    "source": "assets/photos/category-art.svg",
+    "file": "assets/site-media/category-art-photo-5d4aea52a918.svg",
+    "sha256": "5d4aea52a918d66d224f669530435126e23b07e0ac94e7bfe66e0192c862a3ce"
+  },
+  {
+    "name": "person-1",
+    "source": "pics/image 372.svg",
+    "file": "assets/site-media/person-1-3e230781610f.svg",
+    "sha256": "3e230781610fc99033f4c91048b9c888001aee5fed29d052f568bec92ccdb62a"
+  },
+  {
+    "name": "person-2",
+    "source": "pics/image 370.svg",
+    "file": "assets/site-media/person-2-239b23930f2c.svg",
+    "sha256": "239b23930f2c41f02b5b2f76d612a83bdd85b7749ea43a6eddfb184ceed22155"
+  },
+  {
+    "name": "person-3",
+    "source": "pics/image 474.svg",
+    "file": "assets/site-media/person-3-f2cac529b74c.svg",
+    "sha256": "f2cac529b74ce7bd68c15f5f718d4a9b879becf905fa2f36a63bb94701cb602d"
+  },
+  {
+    "name": "person-4",
+    "source": "pics/image 473.svg",
+    "file": "assets/site-media/person-4-3928696de0ac.svg",
+    "sha256": "3928696de0acab8957a9fe9e2164a6dc7ac6ae49dc4ced8c344672518517d6fc"
+  }
+]
