@@ -7,9 +7,9 @@
   },
   {
     "name": "category-cafe-photo",
-    "source": "assets/photos/category-cafe.svg",
-    "file": "assets/site-media/category-cafe-photo-0b48a832b8a7.svg",
-    "sha256": "0b48a832b8a7a88e642cf094571583dc71b5335888927f74f80ffd0df003aecc"
+    "source": "pics/first.svg",
+    "file": "assets/site-media/first-cb440d95b8a5.svg",
+    "sha256": "cb440d95b8a58563a33d775692cc14f02485f8b035a4df34eb7cc4d26cb69a43"
   },
   {
     "name": "category-vintage-front",
@@ -19,9 +19,9 @@
   },
   {
     "name": "category-vintage-photo",
-    "source": "assets/photos/category-vintage.svg",
-    "file": "assets/site-media/category-vintage-photo-9953e965eed1.svg",
-    "sha256": "9953e965eed1558a3d64ed12eae5ba6995551b4ff0d7116fc20a742d93663a3a"
+    "source": "pics/third.svg",
+    "file": "assets/site-media/third-95d31871f693.svg",
+    "sha256": "95d31871f693f383ddf086438b7b017f93d552915988647e2f4b9366479723a1"
   },
   {
     "name": "category-art-front",
@@ -31,32 +31,32 @@
   },
   {
     "name": "category-art-photo",
-    "source": "assets/photos/category-art.svg",
-    "file": "assets/site-media/category-art-photo-5d4aea52a918.svg",
-    "sha256": "5d4aea52a918d66d224f669530435126e23b07e0ac94e7bfe66e0192c862a3ce"
+    "source": "pics/second.svg",
+    "file": "assets/site-media/second-0efdfa3469ae.svg",
+    "sha256": "0efdfa3469ae9b54c852a7f631e0fd726bfc320d256c44fae6b4aaa73c9a5fca"
   },
   {
     "name": "person-1",
-    "source": "pics/image 372.svg",
-    "file": "assets/site-media/person-1-3e230781610f.svg",
-    "sha256": "3e230781610fc99033f4c91048b9c888001aee5fed29d052f568bec92ccdb62a"
+    "source": "pics/van.svg",
+    "file": "assets/site-media/van-905916b8960b.svg",
+    "sha256": "905916b8960bbe7cfb5d20c0ece067555d05979775b7d4336de302b002a37fa5"
   },
   {
     "name": "person-2",
-    "source": "pics/image 370.svg",
-    "file": "assets/site-media/person-2-239b23930f2c.svg",
-    "sha256": "239b23930f2c41f02b5b2f76d612a83bdd85b7749ea43a6eddfb184ceed22155"
+    "source": "pics/tu.svg",
+    "file": "assets/site-media/tu-29924c6245c3.svg",
+    "sha256": "29924c6245c3525823947829a192965fbfde0f2b8f0ce9712a4302d1b021b17e"
   },
   {
     "name": "person-3",
-    "source": "pics/image 474.svg",
-    "file": "assets/site-media/person-3-f2cac529b74c.svg",
-    "sha256": "f2cac529b74ce7bd68c15f5f718d4a9b879becf905fa2f36a63bb94701cb602d"
+    "source": "pics/fri.svg",
+    "file": "assets/site-media/fri-4dcf1a976a04.svg",
+    "sha256": "4dcf1a976a04d72200052c1227f4b6212270900277222d236904fd668a8a6ed7"
   },
   {
     "name": "person-4",
-    "source": "pics/image 473.svg",
-    "file": "assets/site-media/person-4-3928696de0ac.svg",
-    "sha256": "3928696de0acab8957a9fe9e2164a6dc7ac6ae49dc4ced8c344672518517d6fc"
+    "source": "pics/for.svg",
+    "file": "assets/site-media/for-f04eb159e11f.svg",
+    "sha256": "f04eb159e11fc6470ac974aba208c2b48abecf1d905fd96031903b52807117c8"
   }
 ]
