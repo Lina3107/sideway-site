@@ -181,9 +181,8 @@ test('first non-empty input counts once with no name or email data, never before
   assert.doesNotMatch(JSON.stringify(p.calls()), /Private Name|private@example.test/);
   assert.equal(p.form.handlers.submit, undefined);
 });
-test('backend success is counted only with analytics consent and carries no payload', () => {
- const p=page();p.listeners['sideway:form-submitted']();assert.equal(p.window.ym,undefined);
- p.accept.click();p.listeners['sideway:form-submitted']();
- assert.deepEqual(p.calls().filter(a=>a[1]==='reachGoal'),[[id,'reachGoal','form_submit_success']]);
- p.decline.click();const count=p.calls().length;p.listeners['sideway:form-submitted']();assert.equal(p.calls().length,count);
+test('demo form has no active real-submission listener or goal', () => {
+ const p=page();p.accept.click();
+ assert.equal(p.listeners['sideway:form-submitted'],undefined);
+ assert.equal(p.calls().some(args=>args[2]==='form_submit_success'),false);
 });

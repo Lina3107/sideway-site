@@ -13,7 +13,7 @@
   const settings = document.querySelector('.analytics-settings');
   const form = document.querySelector('.early-access-form');
   const sentOnce = new Set();
-  const enabledGoals = new Set(['walk_click', 'form_view', 'form_start', 'telegram_click', 'dzen_click', 'form_submit_success']);
+  const enabledGoals = new Set(['walk_click', 'form_view', 'form_start', 'telegram_click', 'dzen_click']);
   let choice = null;
   let initialized = false;
   let returnFocus = null;
@@ -145,7 +145,6 @@
     if (href === 'https://t.me/+RIIsqSO5RBA2NTky') sendGoal('telegram_click');
     if (href === 'https://dzen.ru/id/6ad7c4096e1db25dfd365035') sendGoal('dzen_click');
   });
-  window.addEventListener('sideway:form-submitted', () => sendGoal('form_submit_success'));
   if (form) {
     form.addEventListener('input', event => {
       if (choice !== 'accepted' || sentOnce.has('form_start')) return;
@@ -187,5 +186,5 @@
   });
   applyChoice(readChoice());
   // No noscript tracking pixel: it would send a visit without consent.
-  // form.js emits form_submit_success only after a successful backend response.
+  // The demo form never emits a real submission goal.
 })();
