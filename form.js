@@ -41,7 +41,6 @@
       show('Для отправки откройте опубликованный сайт Sideway.');
       return;
     }
-    if (form.elements.namedItem('_honey').value) return;
     const name = form.elements.namedItem('name').value.trim();
     const email = form.elements.namedItem('email').value.trim();
     if (!name || !email) { show('Укажите имя и электронную почту.'); return; }

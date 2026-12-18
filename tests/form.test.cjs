@@ -6,7 +6,7 @@ const code = fs.readFileSync(require('node:path').join(__dirname, '../form.js'),
 function fixture({ data = {success:'true'}, ok = true, failure = false, protocol = 'https:', valid = true, deferred = false } = {}) {
  let finish;
  const button = { textContent:'Отправить' }, status = {getBoundingClientRect:()=>({top:200,bottom:230}),scrollIntoView(){this.scrolled=true}}, events = [], requests = [];
- const fields = {name:{value:'Test'},email:{value:'test@example.test'},_honey:{value:''},data_consent:{checked:true}};
+ const fields = {name:{value:'Test'},email:{value:'test@example.test'},data_consent:{checked:true}};
  const form = {action:'https://formsubmit.co/receiver@example.test',elements:{namedItem:n=>fields[n]},reportValidity:()=>valid,
   querySelector:s=>s==='input:invalid'?form.invalidField:s.includes('submit')?button:status,setAttribute(){},addEventListener(t,fn){this[t]=fn},reset(){this.resetDone=true}};
  const window = { innerHeight:800, location:{protocol}, requestAnimationFrame:fn=>fn(), matchMedia:()=>({matches:false}), dispatchEvent:e=>events.push(e.type) };
@@ -23,9 +23,9 @@ test('HTTP 200 success:false, activation errors, non-200, malformed responses an
   const p=fixture(options);await p.submit();assert.deepEqual(p.events,[]);assert.equal(p.form.resetDone,undefined);assert.equal(p.button.disabled,false);assert.equal(p.status.hidden,false);
  }
 });
-test('invalid forms, local files and honeypots make no requests',async()=>{
+test('invalid forms and local files make no requests',async()=>{
  for(const options of [{valid:false},{protocol:'file:'}]){const p=fixture(options);await p.submit();assert.equal(p.requests.length,0);}
- const p=fixture();p.fields._honey.value='spam';await p.submit();assert.equal(p.requests.length,0);
+
 });
 test('parallel clicks do not submit twice',async()=>{const p=fixture();await Promise.all([p.submit(),p.submit()]);assert.equal(p.requests.length,1);});
 
@@ -39,4 +39,8 @@ test('loading feedback is visible immediately and brought into the viewport whil
 test('invalid input produces an inline explanation without sending a request',()=>{
  const p=fixture();const field={name:'email',validity:{typeMismatch:true},focus(){this.focused=true}};p.form.invalidField=field;
  p.form.invalid({target:field});assert.equal(field.focused,true);assert.equal(p.status.hidden,false);assert.ok(p.status.textContent.length>0);assert.equal(p.requests.length,0);
+});
+
+test('valid submission works without any hidden anti-spam field',async()=>{
+ const p=fixture();assert.equal(p.fields._honey,undefined);await p.submit();assert.equal(p.requests.length,1);assert.deepEqual(p.events,['sideway:form-submitted']);
 });

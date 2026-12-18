@@ -125,7 +125,7 @@ test('all form fields and the entire form are excluded from replay/form analytic
   const html = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
   assert.match(html, /<form class="early-access-form ym-hide-content ym-disable-submit ym-disable-clickmap"[^>]*>/);
   const fields = html.match(/<input\b[^>]*>/g);
-  assert.equal(fields.length, 4);
+  assert.equal(fields.length, 3);
   fields.forEach(field => assert.match(field, /class="ym-disable-keys"/));
   assert.doesNotMatch(html, /mc\.yandex\.ru\/watch\//);
   assert.equal((html.match(/<script[^>]+src="\.\/analytics\.js/g) || []).length, 1);

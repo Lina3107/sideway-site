@@ -432,7 +432,6 @@ html { overflow-anchor: none; }
 .motion-ready .audience-row.scroll-entry { translate: none; transition: background-color 400ms ease, color 400ms ease; }
 @media (prefers-reduced-motion: reduce) { .motion-ready .scroll-entry { opacity: 1; translate: none; } }
 
-.early-access-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
 .early-access-submit:disabled { cursor: progress; }
 .early-access-form .early-access-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 24px; font-size: 14px; line-height: 1.4; cursor: pointer; }
 .early-access-form .early-access-consent input { flex: 0 0 18px; width: 18px; height: 18px; min-height: 18px; margin: 1px 0 0; padding: 0; border: 2px solid var(--ink); border-radius: 0; background: var(--yellow); appearance: none; -webkit-appearance: none; cursor: pointer; }
