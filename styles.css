@@ -440,6 +440,7 @@ html { overflow-anchor: none; }
 .early-access-consent a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .early-access-form .early-access-consent input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .early-access-form .early-access-status { font-size: 14px; }
+.early-access-status:not([hidden]) { display: block; opacity: 1; visibility: visible; }
 
 /* A continuous terrain contour replaces the straight service timeline. */
 .features-overview .terrain-timeline-wrap { position: relative; margin: 8vw calc(-1 * var(--gutter)) 0; }

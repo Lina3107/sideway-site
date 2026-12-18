@@ -6,7 +6,30 @@
   const button = form.querySelector('[type="submit"]');
   const status = form.querySelector('.early-access-status');
   let pending = false;
-  function show(message) { status.textContent = message; status.hidden = false; }
+  function show(message, reveal = true) {
+    status.textContent = message;
+    status.hidden = false;
+    if (reveal) window.requestAnimationFrame(() => {
+      const rect = status.getBoundingClientRect();
+      const header = document.querySelector('.header');
+      const top = header ? header.offsetHeight + 16 : 16;
+      if (rect.bottom > window.innerHeight - 16 || rect.top < top) {
+        status.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }
+    });
+  }
+  form.addEventListener('invalid', event => {
+    // Keep the browser's visible validation bubble as well as the inline message.
+    const field = event.target;
+    if (field !== form.querySelector('input:invalid')) return;
+    const messages = {
+      name: 'Укажите ваше имя.',
+      email: field.validity.typeMismatch ? 'Проверьте адрес электронной почты.' : 'Укажите электронную почту.',
+      data_consent: 'Подтвердите согласие на обработку персональных данных.'
+    };
+    show(messages[field.name] || 'Проверьте заполнение формы.', false);
+    field.focus();
+  }, true);
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending || !form.reportValidity()) return;
@@ -27,7 +50,7 @@
     form.setAttribute('aria-busy', 'true');
     const label = button.textContent;
     button.textContent = 'Отправляем…';
-    status.hidden = true;
+    show('Отправляем заявку…');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
