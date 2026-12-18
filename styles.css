@@ -282,6 +282,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outlin
 /* Hover previews the photographic face; clicking keeps it selected. */
 button.category-card { padding: 0; border: 0; border-radius: 0; background: transparent; aspect-ratio: 437 / 571; text-align: left; }
 .category-card img { display: block; width: 100%; height: auto; }
+.responsive-photo { display: contents; }
 .category-card .category-photo { position: absolute; inset: 0; opacity: 0; transition: opacity 240ms ease; }
 .category-card[aria-pressed="true"] .category-photo { opacity: 1; }
 @media (hover: hover) { .category-card:hover .category-photo { opacity: 1; } }
