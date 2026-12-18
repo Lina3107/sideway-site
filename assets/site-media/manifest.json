@@ -37,12 +37,12 @@
   },
   {
     "name": "category-art-photo",
-    "source": "pics/third.svg",
-    "file": "pics/third.svg",
-    "sha256": "ffbbddebafa38558c2683fc3474bae4e28d64149427051753ff7f30478952e68",
-    "url": "./pics/third.svg?v=ffbbddebafa3-original-130",
-    "mobile_file": "assets/mobile-photos/category-art-photo-f4f53d72cc6f.svg",
-    "mobile_sha256": "f4f53d72cc6ff32bfff4f43a3987913572414c6b2f39ceb3b6035d74741b9e5a"
+    "source": "pics/nee.svg",
+    "file": "pics/nee.svg",
+    "sha256": "2a0fdae67791d1ca3c56484f309981ad8214e5bfd2d462204aab0f5589bbe296",
+    "url": "./pics/nee.svg?v=2a0fdae67791-original-132",
+    "mobile_file": "assets/mobile-photos/category-art-photo-d5e362722be0.svg",
+    "mobile_sha256": "d5e362722be03e5e5168f13a4972c3b6613d529e792b113c923b1dff1aa44f14"
   },
   {
     "name": "person-1",
@@ -79,5 +79,41 @@
     "url": "./pics/for.svg?v=3928696de0ac-original-129",
     "mobile_file": "assets/mobile-photos/person-4-5f3f5ae833b1.svg",
     "mobile_sha256": "5f3f5ae833b130eb49b1ec5383573ceb54a91795caed5c120bfe6df936c970f1"
+  },
+  {
+    "name": "map-mirror",
+    "source": "pics/kodac.svg",
+    "file": "pics/kodac.svg",
+    "sha256": "08c5869f7987b5356745a9b9af6a8b81126c12fbbe3d3ea3259c81a7588dbbfe",
+    "url": "./pics/kodac.svg?v=08c5869f7987",
+    "mobile_file": "assets/mobile-photos/map-mirror-fa7c8096191e.svg",
+    "mobile_sha256": "fa7c8096191e1590d6794063345f875de9328081ece6d2dc3ec645c02248737d"
+  },
+  {
+    "name": "map-sea",
+    "source": "pics/kids.svg",
+    "file": "pics/kids.svg",
+    "sha256": "0f7d615814753f01ec3ec887d0c3336cc361db684e237a41d5f92e5307a29e4e",
+    "url": "./pics/kids.svg?v=0f7d61581475",
+    "mobile_file": "assets/mobile-photos/map-sea-9718b8abe142.svg",
+    "mobile_sha256": "9718b8abe142af27c361123a5ab7e29b65214fbfe1b9ec9426ef2fc723b1bec7"
+  },
+  {
+    "name": "map-road",
+    "source": "pics/image 433.svg",
+    "file": "pics/image 433.svg",
+    "sha256": "fedb3b90aca80ff27075712f074ba0685835caac90b3bd09dbc0eef653db3876",
+    "url": "./pics/image%20433.svg?v=fedb3b90aca8",
+    "mobile_file": "assets/mobile-photos/map-road-aec043f4875e.svg",
+    "mobile_sha256": "aec043f4875e4af65972507c171df06473c4c29f86a6bfa60b770fd568f7c701"
+  },
+  {
+    "name": "map-street",
+    "source": "pics/image 436.svg",
+    "file": "pics/image 436.svg",
+    "sha256": "2b9b2b12e92b12ea560cc4bfa8c996b23ab0e99bfe71e815899e6873c8ca3788",
+    "url": "./pics/image%20436.svg?v=2b9b2b12e92b",
+    "mobile_file": "assets/mobile-photos/map-street-e61a2590b2de.svg",
+    "mobile_sha256": "e61a2590b2de12c79575dbdf643d0daee3f43a110937b80b0b888b118345d890"
   }
 ]
