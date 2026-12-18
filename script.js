@@ -363,6 +363,7 @@ function paintCards() {
 
 // One clock for both counters, also driven by the single render loop.
 const laterEntries = [...document.querySelectorAll('.category-sequence .reveal, .audience .reveal, .site-footer .reveal')];
+categoryCards.forEach((card, index) => card.style.setProperty('--card-order', String(index)));
 laterEntries.forEach(element => {
   element.classList.remove('reveal', 'is-visible');
   element.classList.add('scroll-entry');
@@ -610,6 +611,11 @@ function paintLaterEntries() {
     const top = layoutDocumentTop(element) - scrollY;
     const progress = reducedMotion.matches || atBottom ? 1 : clamp((viewportHeight * start - top - stagger) / (viewportHeight * distance));
     let eased = progress * progress * (3 - 2 * progress);
+    let cardEntered = false;
+    if (cardIndex >= 0) {
+      cardEntered = element.classList.contains('card-entered') || reducedMotion.matches || atBottom || top <= viewportHeight * .9;
+      eased = cardEntered ? 1 : 0;
+    }
     if (innerWidth <= 700) {
       eased = Math.max(mobileEntryProgress.get(element) || 0, eased);
       mobileEntryProgress.set(element, eased);
@@ -621,9 +627,10 @@ function paintLaterEntries() {
       const amplitude = innerWidth <= 700 ? 8 : innerWidth <= 1000 ? 14 : 26;
       parallax = reducedMotion.matches ? 0 : depth * amplitude * [.7, -1, .6][cardIndex] * eased;
     }
-    return [element, eased, parallax];
+    return [element, eased, parallax, cardEntered];
   });
-  states.forEach(([element, progress, parallax]) => {
+  states.forEach(([element, progress, parallax, cardEntered]) => {
+    if (cardEntered) element.classList.add('card-entered');
     element.style.setProperty('--entry-progress', String(progress));
     if (parallax !== null) element.style.setProperty('--card-parallax-y', `${parallax.toFixed(2)}px`);
   });
