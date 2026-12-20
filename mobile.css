@@ -49,14 +49,15 @@ img { max-width: 100%; }
   .map-route-reveal { stroke-width: 1px; }
   .features { display: flow-root; margin-top: 0; --feature-title-size: clamp(14px, 3.6vw, 18px); }
   .features::before, .features-overview::before { top: calc(-22.6785vw - 8px); bottom: 0; background: var(--yellow); }
+  .features-overview::before { display: none; }
   .map-captions { top: calc(-22.6785vw + 12px); left: 0; right: 0; gap: 24px; font-size: var(--feature-title-size); line-height: 1.2; }
   .map-captions p { max-width: 46%; }
-  .features-overview { margin-top: calc(64px - 22.6785vw); padding: 0 0 24px; }
+  .features-overview { margin-top: calc(96px - 22.6785vw); padding: 0 0 32px; }
   .features-overview .features-intro { top: 0; width: 100%; margin: 0; font-size: var(--lead-font); line-height: 1.2; }
   .features-overview .features-label { width: auto; }
   .features-overview .features-list { --feature-title-size: inherit; margin-top: 56px; height: 64px; min-height: 64px; }
   .features-list.terrain-timeline { --terrain-height: 140px; --terrain-marker-size: 20px; }
-  .features-overview .terrain-timeline-wrap { margin-top: 32px; }
+  .features-overview .terrain-timeline-wrap { margin-top: 48px; }
   .features-overview .feature-title { font-size: var(--feature-title-size); line-height: 1; }
   .features-overview .features-list::before, .features-overview .feature-row::after { top: 40px; }
   .features-overview .feature-row::after { width: 20px; height: 20px; }
@@ -64,13 +65,13 @@ img { max-width: 100%; }
   .category-cards { grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0; }
   button.category-card { width: 100%; max-width: 440px; margin-inline: auto; }
   .category-card:nth-child(2) { margin-top: 0; }
-  .mobile-cards-active .mobile-card-track { display: block; position: relative; --mobile-card-width: min(calc(100vw - 48px), calc((100svh - 128px) * .765324)); --card-pin-height: calc(var(--mobile-card-width) * 571 / 437 + 32px); height: calc(var(--card-pin-height) * 5); }
+  .mobile-cards-active .mobile-card-track { display: block; position: relative; --mobile-card-width: min(calc(100vw - 48px), calc((100svh - 128px) * .765324)); --card-pin-height: calc(var(--mobile-card-width) * 1.3066361556 + 64px); height: calc(var(--card-pin-height) * 5); }
   .mobile-cards-active .mobile-card-pin { display: flex; position: sticky; top: 64px; align-items: center; height: var(--card-pin-height); }
   .mobile-cards-active .mobile-card-window { display: block; width: calc(100% + 2 * var(--gutter)); flex: 0 0 calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); overflow: hidden; }
   .mobile-cards-active .category-cards { display: flex; align-items: flex-start; gap: 24px; width: max-content; margin: 0; padding: 6px 0; margin-left: calc((100vw - var(--mobile-card-width)) / 2); transform: translate3d(var(--mobile-cards-shift, 0px), 0, 0); will-change: transform; }
   .mobile-cards-active .category-cards > .category-card { flex: 0 0 var(--mobile-card-width); width: var(--mobile-card-width); max-width: none; margin: 0; transform: none; translate: none; opacity: 1; }
   .mobile-cards-active .category-card .category-photo { opacity: var(--mobile-card-photo, 0); transition: none; }
-  .category-sequence .features-summary { width: 100%; margin: 24px 0 0; font-size: var(--lead-font); line-height: 1.2; }
+  .category-sequence .features-summary { width: 100%; margin: 32px 0 0; font-size: var(--lead-font); line-height: 1.2; }
   .category-sequence .features-summary .features-label { width: auto; }
   /* Reserve the description's natural space so scroll activation never shifts rows. */
   .audience-row { min-height: 0; }

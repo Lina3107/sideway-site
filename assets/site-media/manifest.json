@@ -11,8 +11,8 @@
     "file": "pics/first.svg",
     "sha256": "c9a144c4143df5e5a8ba8cc330a224fa9de53afb675a38ee482963ad50c41edb",
     "url": "./pics/first.svg?v=c9a144c4143d-original-129",
-    "mobile_file": "assets/mobile-photos/category-cafe-photo-a12194bdceec.svg",
-    "mobile_sha256": "a12194bdceec34fe78042f3c3702c1d6e55c01303ea354b60637c0806678c0b3"
+    "mobile_file": "assets/mobile-photos/category-cafe-photo-988c9c0cf0f2.webp",
+    "mobile_sha256": "988c9c0cf0f23fb82ae8482933f3fbc1ff32c7fa500846d3c9de28ad4c305b0f"
   },
   {
     "name": "category-vintage-front",
@@ -26,8 +26,8 @@
     "file": "pics/second.svg",
     "sha256": "ffbbddebafa38558c2683fc3474bae4e28d64149427051753ff7f30478952e68",
     "url": "./pics/second.svg?v=ffbbddebafa3-original-129",
-    "mobile_file": "assets/mobile-photos/category-vintage-photo-f4f53d72cc6f.svg",
-    "mobile_sha256": "f4f53d72cc6ff32bfff4f43a3987913572414c6b2f39ceb3b6035d74741b9e5a"
+    "mobile_file": "assets/mobile-photos/category-vintage-photo-e8ac7eab9348.webp",
+    "mobile_sha256": "e8ac7eab93486e5a73490137bfc9c40798a3d509717f23dcd60c42be4e319308"
   },
   {
     "name": "category-art-front",
@@ -41,8 +41,8 @@
     "file": "pics/nee.svg",
     "sha256": "2a0fdae67791d1ca3c56484f309981ad8214e5bfd2d462204aab0f5589bbe296",
     "url": "./pics/nee.svg?v=2a0fdae67791-original-132",
-    "mobile_file": "assets/mobile-photos/category-art-photo-d5e362722be0.svg",
-    "mobile_sha256": "d5e362722be03e5e5168f13a4972c3b6613d529e792b113c923b1dff1aa44f14"
+    "mobile_file": "assets/mobile-photos/category-art-photo-f94f614e508a.webp",
+    "mobile_sha256": "f94f614e508a7a0cffbed0bf53c7dfcad21ab5c0f2c0d73cec6c335ddfe18d76"
   },
   {
     "name": "person-1",
@@ -86,8 +86,8 @@
     "file": "pics/kodac.svg",
     "sha256": "08c5869f7987b5356745a9b9af6a8b81126c12fbbe3d3ea3259c81a7588dbbfe",
     "url": "./pics/kodac.svg?v=08c5869f7987",
-    "mobile_file": "assets/mobile-photos/map-mirror-fa7c8096191e.svg",
-    "mobile_sha256": "fa7c8096191e1590d6794063345f875de9328081ece6d2dc3ec645c02248737d"
+    "mobile_file": "assets/mobile-photos/map-mirror-b9062c6ab635.webp",
+    "mobile_sha256": "b9062c6ab63528ee0ab1f09ff98098b910418ed9c6b81268b7043bbe20941f0b"
   },
   {
     "name": "map-sea",
@@ -95,8 +95,8 @@
     "file": "pics/kids.svg",
     "sha256": "0f7d615814753f01ec3ec887d0c3336cc361db684e237a41d5f92e5307a29e4e",
     "url": "./pics/kids.svg?v=0f7d61581475",
-    "mobile_file": "assets/mobile-photos/map-sea-9718b8abe142.svg",
-    "mobile_sha256": "9718b8abe142af27c361123a5ab7e29b65214fbfe1b9ec9426ef2fc723b1bec7"
+    "mobile_file": "assets/mobile-photos/map-sea-76c5584b2d93.webp",
+    "mobile_sha256": "76c5584b2d93669fd9572bef0d14069c11e70e4eb9d8a2cefc68f51eb0280da1"
   },
   {
     "name": "map-road",
@@ -104,8 +104,8 @@
     "file": "pics/image 433.svg",
     "sha256": "fedb3b90aca80ff27075712f074ba0685835caac90b3bd09dbc0eef653db3876",
     "url": "./pics/image%20433.svg?v=fedb3b90aca8",
-    "mobile_file": "assets/mobile-photos/map-road-aec043f4875e.svg",
-    "mobile_sha256": "aec043f4875e4af65972507c171df06473c4c29f86a6bfa60b770fd568f7c701"
+    "mobile_file": "assets/mobile-photos/map-road-1452849c2751.webp",
+    "mobile_sha256": "1452849c2751e1bafd799c0848623e97b79cfe545507c37c09c130b138d9ef1b"
   },
   {
     "name": "map-street",
@@ -113,7 +113,7 @@
     "file": "pics/image 436.svg",
     "sha256": "2b9b2b12e92b12ea560cc4bfa8c996b23ab0e99bfe71e815899e6873c8ca3788",
     "url": "./pics/image%20436.svg?v=2b9b2b12e92b",
-    "mobile_file": "assets/mobile-photos/map-street-e61a2590b2de.svg",
-    "mobile_sha256": "e61a2590b2de12c79575dbdf643d0daee3f43a110937b80b0b888b118345d890"
+    "mobile_file": "assets/mobile-photos/map-street-eec6a734a43b.webp",
+    "mobile_sha256": "eec6a734a43b2b83edf1df260d2c8b16b0d042f83a47a79aadcbad20f0354c21"
   }
 ]
